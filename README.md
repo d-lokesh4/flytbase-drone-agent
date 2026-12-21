@@ -1,63 +1,139 @@
 # 🛸 Drone Security Analyst Agent
 
-A docked drone watches one property. The agent reads the drone's **telemetry** and **video frames**
-(simulated as text), detects objects, **remembers them across the whole day**, raises **alerts with
-recommendations**, and stores everything in a **searchable frame index**. A Streamlit dashboard shows it all,
-and Gemini writes a one-sentence summary and answers follow-up questions.
+**Live demo:** https://flytbase-drone-agent-chcqwiqefw9wfwmkg5fg2v.streamlit.app/
 
-## Run it locally
-```bash
-cd ~/flytbase-drone-agent
-source .venv/bin/activate            # first time: python3 -m venv .venv && pip install -r requirements.txt
-python main.py                       # terminal demo: live logs, alerts, queries, summary
-pytest -v                            # 17 tests
-streamlit run app.py                 # dashboard at http://localhost:8501
-```
-Gemini (optional): get a free key at https://aistudio.google.com/apikey, then
-`export GEMINI_API_KEY=...` before running. Without a key, the app still works using rule-based answers.
+A drone sits in a dock and watches one property. This agent reads the drone's **telemetry** and **video
+frames** as they arrive, recognises people, vehicles, animals and hazards, **remembers them across the whole
+day**, raises **alerts with recommendations**, and stores everything in a **frame-by-frame index** that can
+be searched by time, object or zone. Gemini writes a summary of the day and answers follow-up questions.
 
-## Deploy (Streamlit Community Cloud, free)
-1. Push this folder to a new GitHub repo (the `.gitignore` already keeps out `.venv` and secrets).
-2. Go to https://share.streamlit.io → **Create app** → pick the repo, branch `main`, file `app.py`.
-3. **Advanced settings → Secrets**, paste: `GEMINI_API_KEY = "your-key"`
-4. Deploy, then open the link in an **incognito window** to check that anyone can see it.
+![Alerts tab](docs/screenshots/alerts.png)
 
-## How it works (the pipeline)
+## What it does
+
+On a simulated day of 36 frames (00:00 to 23:30), the agent:
+
+- makes **31 detections** of **16 unique objects** (people, vehicles, a deer, a dog, smoke)
+- raises **12 alerts, 7 of them CRITICAL or HIGH**, each with a recommendation
+- stays quiet for normal daytime activity: a jogger, a delivery van, parked cars, a dog
+
+Example output:
+
+| Type | Example |
+|---|---|
+| Log | `Blue Ford F150 truck entering at garage, 12:00.` |
+| Alert | `[HIGH] Person in dark hoodie loitering at main gate for 2 min, 00:03` → *Play a warning on the speaker and send a guard to check.* |
+| Alert from memory | `[LOW] Blue Ford F150 truck entered 2 times today, 18:30` → *If this is a known vehicle, add it to the whitelist.* |
+| Index query | "show all truck events" → the F150's 4 events at 12:00, 12:05, 16:00 and 18:30 |
+| AI summary | *"Today's security logs recorded multiple incidents including a person loitering and climbing the perimeter fence … smoke detected at the garage at 19:00, and a black SUV with a person in a black jacket loitering at the main gate from 22:40 to 22:50; recommendation: immediately inspect the garage for fire damage, review perimeter security, and verify the black SUV's occupants with the owner."* |
+
+## The dashboard
+
+The **sidebar** controls the feed:
+- **Frames received so far:** a slider that replays the day frame by frame, like a live feed. Everything on
+  the page shows the agent's state at that point in time.
+- **Send a live frame:** type a new frame (time, zone, what the camera sees, battery, wind) and the agent
+  processes it straight away, using everything it already remembers. Try *"Person in red jacket climbing the
+  main gate"* at 23:55.
+- **Q&A engine:** shows whether Gemini is connected or the offline fallback is in use.
+
+At the top: key numbers, plus a **Summarise the video** button for the AI summary. Below that are six tabs:
+
+| Tab | What it shows |
+|---|---|
+| 🚨 **Alerts** | Every alert, colour-coded by severity, with its recommendation, frame and rule. Filter by severity. |
+| 📜 **Event log** | Every detection: time, frame, zone, type, label, action and the log sentence. |
+| 🔎 **Frame index** | Search the SQLite index by object (*truck*, *person*, *SUV*, *smoke*), time range and zone. |
+| 🧠 **Agent memory** | What the agent remembers about each object: sightings, entries, first/last seen and zones. This is how it knows the F150 came back. |
+| 💬 **Ask the agent** | Free questions about the day, such as *"Was anything suspicious at night?"* or *"What should I do about the black SUV?"* |
+| 📈 **Telemetry** | Battery and wind over the day, plus the raw telemetry. The battery drops to 18% at 21:30, raising a low-battery alert. It is back at 100% at 22:40 after recharging in the dock, just as the wind peaks at 48 km/h. |
+
+| Event log | Frame index |
+|---|---|
+| ![Event log](docs/screenshots/event-log.png) | ![Frame index](docs/screenshots/frame-index.png) |
+
+| Agent memory | Ask the agent |
+|---|---|
+| ![Agent memory](docs/screenshots/agent-memory.png) | ![Ask the agent](docs/screenshots/ask-the-agent.png) |
+
+![Telemetry](docs/screenshots/telemetry.png)
+
+## How it works
+
+Every frame goes through four steps, in the order it arrives: **perceive → remember → decide → record**.
+
 ```
 data/frames.json ──► perception.py ──► tracker.py ──► rules.py ──► index.py (SQLite)
  (frame text +        text → objects     memory across    alerts +       frames, detections,
-  telemetry)                              frames           recommendations alerts — queryable
+  telemetry)                              the whole day    recommendations alerts — queryable
                                                                 │
                                          app.py (dashboard) ◄───┴──► llm.py (Gemini summary + Q&A)
 ```
-`security_agent.py` connects the steps: for every frame that arrives,
-**perceive → remember → check rules → save to index**.
 
-## File-by-file (what to say in the interview)
+| File | What it does |
+|---|---|
+| `data/frames.json` | 36 frames of one simulated day. Each has a time, a description and telemetry (zone, GPS, altitude, battery, wind). Scenarios are planted on purpose: a midnight loiterer, a fence climber, the F150 entering twice, smoke, low battery, high wind and a black SUV at night, plus normal daytime events that must **not** alert. |
+| `agent/perception.py` | Turns `"Blue Ford F150 truck entering the garage"` into `{type: vehicle, label: "blue Ford F150 truck", action: "entering"}`. Keyword matching stands in for a vision model. People are checked before vehicles, so "person getting out of the car" is a person. |
+| `agent/tracker.py` | The agent's memory. For every object it keeps sightings, entries, zones, first and last seen, and a "here since" time. That gives "entered twice today" and the dwell time used for loitering. |
+| `agent/rules.py` | 8 rules: smoke/fire, intrusion, person at night, loitering, vehicle at night, repeat vehicle, low battery and high wind. Each alert has a severity and a recommendation. A 10-minute cooldown stops the same alert repeating on every frame. |
+| `agent/index.py` | SQLite tables `frames`, `detections` and `alerts`, with queries by object, time range and zone. |
+| `agent/security_agent.py` | Connects the four steps for each frame. |
+| `agent/llm.py` | Sends the logs, alerts and memory to Gemini as text, for the summary and Q&A. Gemini is told to answer **only from this data**. Without a key, or if a call fails, it falls back to rule-based answers. |
+| `app.py` | The Streamlit dashboard. |
+| `tests/test_agent.py` | 17 pytest tests. |
 
-| File | What it does | Key idea to explain |
-|---|---|---|
-| `data/frames.json` | 36 frames of one simulated day. Each has time, description and telemetry (zone, GPS, altitude, battery, wind) | Scenarios are planted on purpose: midnight loiterer, fence climber, F150 entering twice, smoke, low battery, a suspicious SUV at night, plus normal daytime events that must **not** alert |
-| `agent/perception.py` | Turns `"Blue Ford F150 truck entering the garage"` into `{type: vehicle, label: "blue Ford F150 truck", action: "entering"}` | Keyword matching stands in for a vision model. People are checked before vehicles so that "person getting out of the car" is a person (this was a real bug we found and fixed) |
-| `agent/tracker.py` | Memory: for every object it keeps sightings, entries, first and last seen, zones, and "here since" | **Context across the video.** Entries count gives "F150 entered twice". "Here since" only stays the same if the object was in the *previous frame in the same zone*, and that gives dwell time for loitering |
-| `agent/rules.py` | 8 rules: smoke/fire, intrusion, person at night, loitering, vehicle at night, repeat vehicle, low battery, high wind | Every alert has a **severity + recommendation**. Loitering is HIGH at night and MEDIUM by day. A 10-minute **cooldown** stops the same alert repeating on every frame |
-| `agent/index.py` | SQLite tables `frames`, `detections`, `alerts`, plus queries `search_object("truck")`, `frames_between("22:00","23:59")`, `search_zone(...)` | 'HH:MM' strings sort correctly as text, so time ranges are a simple `BETWEEN` |
-| `agent/security_agent.py` | The agent: runs each frame through the 4 steps | Frames are processed one at a time, in arrival order, just like a live feed |
-| `agent/llm.py` | Builds a text "context" from the logs, alerts and memory and sends it to Gemini for the summary and Q&A | The LLM is told to answer **only from the data**, so it does not make things up. If there is no key or an error, it falls back to rule-based answers |
-| `app.py` | Streamlit dashboard: replay slider, "send a live frame" form, alerts, event log, index search, memory, chat, telemetry chart | The slider simulates the live feed. The form lets you test new inputs live (emergency scenarios) |
-| `tests/test_agent.py` | 17 pytest tests | Covers what should happen (truck logged, midnight alert) **and** what should not (no alert for a daytime visitor, no loitering if the person left) |
-
-## Design decisions (why)
-- **Rules for alerts, LLM for language.** Alerts must be predictable and testable, so they are plain Python rules.
-  The LLM is used where it is strongest: summarising and answering free-form questions.
-- **SQLite** needs no server and is enough for one property. At scale: PostgreSQL/TimescaleDB for time-series,
-  plus a vector database (image embeddings) for "find frames that look like this".
+### Design decisions
+- **Rules decide alerts; the LLM only writes language.** Alerts must be predictable and testable, so they are
+  plain Python rules. Gemini is used for what it is good at: summarising and answering free questions.
+- **Memory is what makes it an agent, not a frame classifier.** Loitering, repeat vehicles and "here since"
+  all depend on what happened in earlier frames.
+- **SQLite** needs no server and is enough for one property. Zero-padded `HH:MM` times sort correctly as
+  text, so a time range is a simple `BETWEEN`.
 - **Offline fallback**, so the deployed demo never breaks because of an API key or a rate limit.
 
-## How it would scale (for the report)
-- Many drones → put a message queue (Kafka / MQTT) between the drones and the agent, and run several agent workers.
-- Real video → sample ~1 frame/sec and run a detector (YOLO) or a vision-language model (e.g. Gemini with images)
-  to produce the same object dicts; everything after `perception.py` stays the same.
-- Memory per property in Redis; long-term history in the database; the LLM gets only the *relevant* rows (retrieved
-  from the index), not the whole day.
-- Person/vehicle identity → re-identification embeddings and number-plate reading instead of colour + clothing text.
+## Testing
+
+```bash
+pytest -v      # 17 passed
+```
+The tests cover what should happen (truck logged correctly, alert raised at midnight, smoke is CRITICAL,
+fence climber is an intrusion, the F150's second entry is remembered). They also cover what should **not**
+happen: no alert for a daytime visitor, no loitering if the person left in between, and no repeated alert
+on every frame.
+
+## Run it locally
+
+```bash
+git clone https://github.com/d-lokesh4/flytbase-drone-agent.git
+cd flytbase-drone-agent
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+python main.py           # terminal demo: live logs, alerts, queries, summary
+pytest -v                # run the tests
+streamlit run app.py     # dashboard at http://localhost:8501
+```
+
+### Gemini (optional)
+Get a free key at https://aistudio.google.com/apikey and save it in `.streamlit/secrets.toml`, which git
+ignores:
+```toml
+GEMINI_API_KEY = "your-key"
+```
+The default model is `gemini-3.5-flash-lite`. To use another, add `GEMINI_MODEL = "..."` to the same file.
+Without a key, the app still works using rule-based answers.
+
+### Deploy (Streamlit Community Cloud)
+On https://share.streamlit.io choose **Create app**, then pick this repo, branch `main` and file `app.py`.
+Paste `GEMINI_API_KEY = "your-key"` under **Advanced settings → Secrets**.
+
+## How it would scale
+- **Real video:** sample about 1 frame per second and run a detector (YOLO) or a vision-language model, such as
+  Gemini with images, to produce the same object dicts. Everything after `perception.py` stays the same.
+- **Many drones:** put a message queue (Kafka or MQTT) between the drones and the agent, with several agent
+  workers, one stream per property.
+- **Storage:** memory per property in Redis, long-term history in PostgreSQL/TimescaleDB, and a vector
+  database of image embeddings for "find frames that look like this".
+- **LLM context:** send Gemini only the relevant rows retrieved from the index, not the whole day.
+- **Identity:** re-identification embeddings for people and number-plate reading for vehicles, instead of
+  matching colour and clothing text.
