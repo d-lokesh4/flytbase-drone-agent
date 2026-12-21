@@ -1,0 +1,470 @@
+[
+  {
+    "frame": 1,
+    "time": "00:00",
+    "description": "Main gate closed, no activity",
+    "telemetry": {
+      "zone": "main_gate",
+      "lat": 18.5204,
+      "lon": 73.8567,
+      "altitude_m": 40,
+      "battery_pct": 100,
+      "wind_kmh": 8
+    }
+  },
+  {
+    "frame": 2,
+    "time": "00:01",
+    "description": "Person in dark hoodie standing near main gate",
+    "telemetry": {
+      "zone": "main_gate",
+      "lat": 18.5204,
+      "lon": 73.8567,
+      "altitude_m": 40,
+      "battery_pct": 99,
+      "wind_kmh": 8
+    }
+  },
+  {
+    "frame": 3,
+    "time": "00:02",
+    "description": "Person in dark hoodie standing near main gate, looking at the lock",
+    "telemetry": {
+      "zone": "main_gate",
+      "lat": 18.5204,
+      "lon": 73.8567,
+      "altitude_m": 40,
+      "battery_pct": 99,
+      "wind_kmh": 9
+    }
+  },
+  {
+    "frame": 4,
+    "time": "00:03",
+    "description": "Person in dark hoodie standing near main gate",
+    "telemetry": {
+      "zone": "main_gate",
+      "lat": 18.5204,
+      "lon": 73.8567,
+      "altitude_m": 40,
+      "battery_pct": 98,
+      "wind_kmh": 9
+    }
+  },
+  {
+    "frame": 5,
+    "time": "00:04",
+    "description": "Person in dark hoodie walking away from main gate",
+    "telemetry": {
+      "zone": "main_gate",
+      "lat": 18.5204,
+      "lon": 73.8567,
+      "altitude_m": 40,
+      "battery_pct": 98,
+      "wind_kmh": 9
+    }
+  },
+  {
+    "frame": 6,
+    "time": "00:10",
+    "description": "Driveway empty",
+    "telemetry": {
+      "zone": "driveway",
+      "lat": 18.52055,
+      "lon": 73.8569,
+      "altitude_m": 40,
+      "battery_pct": 97,
+      "wind_kmh": 10
+    }
+  },
+  {
+    "frame": 7,
+    "time": "02:15",
+    "description": "Person climbing the perimeter fence",
+    "telemetry": {
+      "zone": "perimeter_fence",
+      "lat": 18.521,
+      "lon": 73.8574,
+      "altitude_m": 40,
+      "battery_pct": 95,
+      "wind_kmh": 12
+    }
+  },
+  {
+    "frame": 8,
+    "time": "02:16",
+    "description": "Person running across the backyard",
+    "telemetry": {
+      "zone": "backyard",
+      "lat": 18.5209,
+      "lon": 73.8572,
+      "altitude_m": 40,
+      "battery_pct": 95,
+      "wind_kmh": 12
+    }
+  },
+  {
+    "frame": 9,
+    "time": "03:00",
+    "description": "Deer grazing in the backyard",
+    "telemetry": {
+      "zone": "backyard",
+      "lat": 18.5209,
+      "lon": 73.8572,
+      "altitude_m": 40,
+      "battery_pct": 94,
+      "wind_kmh": 11
+    }
+  },
+  {
+    "frame": 10,
+    "time": "05:30",
+    "description": "Driveway empty, porch lights on",
+    "telemetry": {
+      "zone": "driveway",
+      "lat": 18.52055,
+      "lon": 73.8569,
+      "altitude_m": 40,
+      "battery_pct": 92,
+      "wind_kmh": 10
+    }
+  },
+  {
+    "frame": 11,
+    "time": "06:45",
+    "description": "Person in blue jacket jogging past main gate",
+    "telemetry": {
+      "zone": "main_gate",
+      "lat": 18.5204,
+      "lon": 73.8567,
+      "altitude_m": 40,
+      "battery_pct": 100,
+      "wind_kmh": 7
+    }
+  },
+  {
+    "frame": 12,
+    "time": "07:30",
+    "description": "Grey Honda Civic car leaving through the driveway",
+    "telemetry": {
+      "zone": "driveway",
+      "lat": 18.52055,
+      "lon": 73.8569,
+      "altitude_m": 40,
+      "battery_pct": 99,
+      "wind_kmh": 7
+    }
+  },
+  {
+    "frame": 13,
+    "time": "08:15",
+    "description": "White delivery van entering through main gate",
+    "telemetry": {
+      "zone": "main_gate",
+      "lat": 18.5204,
+      "lon": 73.8567,
+      "altitude_m": 40,
+      "battery_pct": 97,
+      "wind_kmh": 9
+    }
+  },
+  {
+    "frame": 14,
+    "time": "08:17",
+    "description": "Person in brown uniform carrying a package to the front door",
+    "telemetry": {
+      "zone": "front_door",
+      "lat": 18.52065,
+      "lon": 73.85685,
+      "altitude_m": 40,
+      "battery_pct": 97,
+      "wind_kmh": 9
+    }
+  },
+  {
+    "frame": 15,
+    "time": "08:20",
+    "description": "White delivery van leaving through main gate",
+    "telemetry": {
+      "zone": "main_gate",
+      "lat": 18.5204,
+      "lon": 73.8567,
+      "altitude_m": 40,
+      "battery_pct": 96,
+      "wind_kmh": 9
+    }
+  },
+  {
+    "frame": 16,
+    "time": "10:00",
+    "description": "Garage door open, no vehicles inside",
+    "telemetry": {
+      "zone": "garage",
+      "lat": 18.5207,
+      "lon": 73.857,
+      "altitude_m": 40,
+      "battery_pct": 93,
+      "wind_kmh": 14
+    }
+  },
+  {
+    "frame": 17,
+    "time": "12:00",
+    "description": "Blue Ford F150 truck entering the garage",
+    "telemetry": {
+      "zone": "garage",
+      "lat": 18.5207,
+      "lon": 73.857,
+      "altitude_m": 40,
+      "battery_pct": 88,
+      "wind_kmh": 15
+    }
+  },
+  {
+    "frame": 18,
+    "time": "12:05",
+    "description": "Blue Ford F150 truck parked in the garage",
+    "telemetry": {
+      "zone": "garage",
+      "lat": 18.5207,
+      "lon": 73.857,
+      "altitude_m": 40,
+      "battery_pct": 87,
+      "wind_kmh": 15
+    }
+  },
+  {
+    "frame": 19,
+    "time": "13:30",
+    "description": "Red Toyota Camry car parked in the parking lot",
+    "telemetry": {
+      "zone": "parking_lot",
+      "lat": 18.5203,
+      "lon": 73.8571,
+      "altitude_m": 40,
+      "battery_pct": 84,
+      "wind_kmh": 16
+    }
+  },
+  {
+    "frame": 20,
+    "time": "14:00",
+    "description": "Person in grey shirt standing near main gate",
+    "telemetry": {
+      "zone": "main_gate",
+      "lat": 18.5204,
+      "lon": 73.8567,
+      "altitude_m": 40,
+      "battery_pct": 82,
+      "wind_kmh": 18
+    }
+  },
+  {
+    "frame": 21,
+    "time": "15:10",
+    "description": "Dog playing in the backyard",
+    "telemetry": {
+      "zone": "backyard",
+      "lat": 18.5209,
+      "lon": 73.8572,
+      "altitude_m": 40,
+      "battery_pct": 78,
+      "wind_kmh": 20
+    }
+  },
+  {
+    "frame": 22,
+    "time": "16:00",
+    "description": "Blue Ford F150 truck leaving the garage",
+    "telemetry": {
+      "zone": "garage",
+      "lat": 18.5207,
+      "lon": 73.857,
+      "altitude_m": 40,
+      "battery_pct": 75,
+      "wind_kmh": 22
+    }
+  },
+  {
+    "frame": 23,
+    "time": "17:45",
+    "description": "Black motorcycle entering through main gate",
+    "telemetry": {
+      "zone": "main_gate",
+      "lat": 18.5204,
+      "lon": 73.8567,
+      "altitude_m": 40,
+      "battery_pct": 68,
+      "wind_kmh": 25
+    }
+  },
+  {
+    "frame": 24,
+    "time": "17:50",
+    "description": "Black motorcycle parked on the driveway",
+    "telemetry": {
+      "zone": "driveway",
+      "lat": 18.52055,
+      "lon": 73.8569,
+      "altitude_m": 40,
+      "battery_pct": 67,
+      "wind_kmh": 25
+    }
+  },
+  {
+    "frame": 25,
+    "time": "18:30",
+    "description": "Blue Ford F150 truck entering the garage",
+    "telemetry": {
+      "zone": "garage",
+      "lat": 18.5207,
+      "lon": 73.857,
+      "altitude_m": 40,
+      "battery_pct": 60,
+      "wind_kmh": 28
+    }
+  },
+  {
+    "frame": 26,
+    "time": "19:00",
+    "description": "Smoke coming out of the garage window",
+    "telemetry": {
+      "zone": "garage",
+      "lat": 18.5207,
+      "lon": 73.857,
+      "altitude_m": 40,
+      "battery_pct": 55,
+      "wind_kmh": 30
+    }
+  },
+  {
+    "frame": 27,
+    "time": "19:05",
+    "description": "Garage clear, everything looks normal",
+    "telemetry": {
+      "zone": "garage",
+      "lat": 18.5207,
+      "lon": 73.857,
+      "altitude_m": 40,
+      "battery_pct": 54,
+      "wind_kmh": 30
+    }
+  },
+  {
+    "frame": 28,
+    "time": "20:00",
+    "description": "Silver Toyota Camry car entering the parking lot",
+    "telemetry": {
+      "zone": "parking_lot",
+      "lat": 18.5203,
+      "lon": 73.8571,
+      "altitude_m": 40,
+      "battery_pct": 40,
+      "wind_kmh": 35
+    }
+  },
+  {
+    "frame": 29,
+    "time": "21:30",
+    "description": "Driveway empty",
+    "telemetry": {
+      "zone": "driveway",
+      "lat": 18.52055,
+      "lon": 73.8569,
+      "altitude_m": 40,
+      "battery_pct": 18,
+      "wind_kmh": 38
+    }
+  },
+  {
+    "frame": 30,
+    "time": "22:40",
+    "description": "Black SUV car stopped at main gate with headlights off",
+    "telemetry": {
+      "zone": "main_gate",
+      "lat": 18.5204,
+      "lon": 73.8567,
+      "altitude_m": 40,
+      "battery_pct": 100,
+      "wind_kmh": 48
+    }
+  },
+  {
+    "frame": 31,
+    "time": "22:41",
+    "description": "Black SUV car stopped at main gate",
+    "telemetry": {
+      "zone": "main_gate",
+      "lat": 18.5204,
+      "lon": 73.8567,
+      "altitude_m": 40,
+      "battery_pct": 99,
+      "wind_kmh": 47
+    }
+  },
+  {
+    "frame": 32,
+    "time": "22:42",
+    "description": "Black SUV car stopped at main gate; person in black jacket getting out of the car",
+    "telemetry": {
+      "zone": "main_gate",
+      "lat": 18.5204,
+      "lon": 73.8567,
+      "altitude_m": 40,
+      "battery_pct": 99,
+      "wind_kmh": 45
+    }
+  },
+  {
+    "frame": 33,
+    "time": "22:43",
+    "description": "Person in black jacket standing near main gate; black SUV car stopped at main gate",
+    "telemetry": {
+      "zone": "main_gate",
+      "lat": 18.5204,
+      "lon": 73.8567,
+      "altitude_m": 40,
+      "battery_pct": 98,
+      "wind_kmh": 44
+    }
+  },
+  {
+    "frame": 34,
+    "time": "22:45",
+    "description": "Person in black jacket standing near main gate, looking at the camera",
+    "telemetry": {
+      "zone": "main_gate",
+      "lat": 18.5204,
+      "lon": 73.8567,
+      "altitude_m": 40,
+      "battery_pct": 98,
+      "wind_kmh": 40
+    }
+  },
+  {
+    "frame": 35,
+    "time": "22:50",
+    "description": "Black SUV car leaving through main gate",
+    "telemetry": {
+      "zone": "main_gate",
+      "lat": 18.5204,
+      "lon": 73.8567,
+      "altitude_m": 40,
+      "battery_pct": 97,
+      "wind_kmh": 30
+    }
+  },
+  {
+    "frame": 36,
+    "time": "23:30",
+    "description": "Driveway empty",
+    "telemetry": {
+      "zone": "driveway",
+      "lat": 18.52055,
+      "lon": 73.8569,
+      "altitude_m": 40,
+      "battery_pct": 95,
+      "wind_kmh": 20
+    }
+  }
+]
